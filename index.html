@@ -6,13 +6,29 @@
   <title>胡鬧放療科 Over-Radiated</title>
   <link rel="stylesheet" href="style.css">
   <script>
-    // 動態載入官方 PeerJS 函式庫，避免網址被截斷
-    const s = document.createElement('script');
-    const host = 'https://cloudflare.com';
-    const path = '/ajax/libs/peerjs/1.5.4/peerjs.min.js';
-    s.src = host + path;
-    document.head.appendChild(s);
-  </script>
+  const s = document.createElement('script');
+  // 注意：cdnjs 的正確網域是 cdnjs.cloudflare.com，且前面不需重複加 https://
+  const host = 'cdnjs.cloudflare.com';
+  const path = '/ajax/libs/peerjs/1.5.4/peerjs.min.js';
+  s.src = 'https://' + host + path;
+
+  s.onload = () => {
+    console.log('PeerJS 載入成功！');
+    // 請把您的 new Peer() 初始化程式碼放在這裡
+  };
+
+  // 如果 cdnjs 載入失敗，自動切換到 jsDelivr（注意 npm 路徑有 /dist/）
+  s.onerror = () => {
+    console.warn('cdnjs 載入失敗，切換至備用 CDN...');
+    const fallback = document.createElement('script');
+    fallback.src = 'https://jsdelivr.net';
+    fallback.onload = () => console.log('備用 CDN 載入成功！');
+    document.head.appendChild(fallback);
+  };
+
+  document.head.appendChild(s);
+</script>
+
 </head>
 <body>
   <div id="rotate-tip">📱 請將手機轉為「橫向」遊玩</div>
