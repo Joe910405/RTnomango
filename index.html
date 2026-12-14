@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>胡鬧放療科 Over-Radiated</title>
   <link rel="stylesheet" href="style.css">
-  <script src="peerjs.min.js"></script>
+  <script>
+    // 動態載入官方 PeerJS 函式庫，避免網址被截斷
+    const s = document.createElement('script');
+    const host = 'https://cloudflare.com';
+    const path = '/ajax/libs/peerjs/1.5.4/peerjs.min.js';
+    s.src = 'https://' + host + path;
+    document.head.appendChild(s);
+  </script>
 </head>
 <body>
   <div id="rotate-tip">📱 請將手機轉為「橫向」遊玩</div>
