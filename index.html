@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>胡鬧放療科 Over-Radiated</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com"></script>
+</head>
+<body>
+  <div id="rotate-tip">📱 請將手機轉為「橫向」遊玩</div>
+
+  <div id="lobby">
+    <h1>☢️ 胡鬧放療科</h1>
+    <div class="row">
+      <button id="btn-host">建立治療室 (房主)</button>
+    </div>
+    <div class="row">
+      <input id="room-input" placeholder="輸入4位數房號" maxlength="4">
+      <button id="btn-join">加入連線</button>
+    </div>
+    <p id="lobby-msg">支援 1~4 人手機同時連線</p>
+  </div>
+
+  <div id="game-ui" class="hidden">
+    <div id="hud">
+      <span id="room-display">房號: ----</span>
+      <span id="orders">待治療: 載入中...</span>
+      <span id="score">治療數: 0 | ⏱️ 180s</span>
+    </div>
+    <canvas id="canvas" width="800" height="450"></canvas>
+    
+    <!-- 橫向左手虛擬方向鍵 -->
+    <div id="dpad">
+      <button data-key="up" class="btn-dir up">▲</button>
+      <button data-key="left" class="btn-dir left">◀</button>
+      <button data-key="right" class="btn-dir right">▶</button>
+      <button data-key="down" class="btn-dir down">▼</button>
+    </div>
+
+    <!-- 橫向右手互動與衝刺鍵 -->
+    <div id="actions">
+      <button id="btn-dash" class="btn-act dash">💨 衝刺/撞人</button>
+      <button id="btn-act" class="btn-act main">⚡ 互動/出束</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="net.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
